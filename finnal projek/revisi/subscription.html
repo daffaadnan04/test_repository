@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langganan - MizuBox</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --glacier-cyan: #00B4D8;
+            --glacier-dark: #0077B6;
+            --glacier-light: #E0FBFC;
+            --text-dark: #2B2D42;
+            --primary: #00B4D8;
+            --success: #198754;
+        }
+
+        body {
+            background: #fff;
+            font-family: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        }
+
+        main {
+            padding-top: 88px;
+        }
+
+        /* ── Bootstrap Color Overrides (QuicksCloud) ── */
+        .bg-primary {
+            background-color: var(--glacier-cyan) !important;
+        }
+
+        .text-primary {
+            color: var(--glacier-cyan) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--glacier-cyan);
+            border-color: var(--glacier-cyan);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:active {
+            background-color: var(--glacier-dark);
+            border-color: var(--glacier-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+        }
+
+        .badge.bg-primary {
+            background-color: var(--glacier-cyan) !important;
+        }
+
+        /* ── Tab group wrapper ── */
+        .tab-group {
+            display: inline-flex;
+            background: #f0f1f3;
+            border-radius: 50px;
+            padding: 5px;
+            gap: 2px;
+        }
+
+        /* ── Tab button Premium ── */
+        .tab-btn {
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            border: 0;
+            background: transparent;
+            color: #444;
+            transition: background .2s, color .2s, box-shadow .2s;
+            cursor: pointer;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(0, 180, 216, 0.08);
+        }
+
+        .tab-btn.active {
+            background: var(--glacier-cyan);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 180, 216, 0.30);
+        }
+
+        /* ── Tab button Premium Plus ── */
+        .tab-btn2 {
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            border: 0;
+            background: transparent;
+            color: #444;
+            transition: background .2s, color .2s, box-shadow .2s;
+            cursor: pointer;
+        }
+
+        .tab-btn2:hover:not(.active) {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .tab-btn2.active {
+            background: linear-gradient(135deg, var(--glacier-dark), var(--glacier-cyan));
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 180, 216, 0.28);
+        }
+
+        /* ── Plan card ── */
+        .plan-card {
+            border-radius: 14px;
+            border: 1px solid #e6e9ee;
+            background: #fff;
+            transition: transform .18s, box-shadow .18s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.08);
+        }
+
+        /* Hover berbeda untuk Plus */
+        .plan-card.plus:hover {
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.12);
+        }
+
+        /* ── Plan wrapper ── */
+        .plan-wrapper {
+            border: 1px solid rgba(0, 180, 216, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            background: var(--glacier-light);
+        }
+
+        /* ── Price item (kanan) ── */
+        .price-item {
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            padding: 12px;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: background .12s, border-color .12s, transform .12s;
+            user-select: none;
+        }
+
+        .price-item+.price-item {
+            margin-top: 10px;
+        }
+
+        .price-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .price-item.active {
+            background: linear-gradient(90deg, var(--glacier-light), #fff);
+            border-color: var(--glacier-cyan);
+            box-shadow: 0 6px 18px rgba(0, 180, 216, 0.12);
+        }
+
+        /* ── Label "Hemat" / "Satu kali" ── */
+        .price-label {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #6c757d;
+            transition: color .12s, font-weight .12s;
+        }
+
+        .price-item.active .price-label {
+            color: var(--glacier-cyan);
+            font-weight: 700;
+        }
+
+        /* ── fw-semibold text-success dalam kartu Premium ── */
+        .plan-card:not(.plus) .fw-semibold.text-primary {
+            color: var(--glacier-cyan) !important;
+        }
+
+        /* ── Animation ── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #subscription h2 {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        #subscription>.container>p {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+        }
+
+        #subscription .tab-group {
+            animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 991px) {
+            .plan-wrapper {
+                padding: 16px;
+            }
+        }
+
+        /* ════════════════════════════════════════
+           MODAL KONFIRMASI — Modern
+        ════════════════════════════════════════ */
+        #purchaseModal .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 77, 115, 0.18);
+        }
+        #purchaseModal .modal-header {
+            background: linear-gradient(135deg, var(--glacier-dark) 0%, var(--glacier-cyan) 100%);
+            border: none;
+            padding: 22px 28px;
+        }
+        #purchaseModal .modal-header .modal-title {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #purchaseModal .btn-close {
+            filter: invert(1) brightness(2);
+            opacity: 0.85;
+        }
+        #purchaseModal .modal-body {
+            padding: 24px 28px 8px;
+        }
+        .plan-summary-box {
+            background: linear-gradient(135deg, #e8f9fd 0%, #d0f4f8 100%);
+            border: 1.5px solid rgba(0,180,216,0.3);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .plan-summary-box .plan-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--glacier-dark), var(--glacier-cyan));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .plan-summary-box .plan-icon i { color: #fff; font-size: 1.2rem; }
+        .plan-summary-box .plan-name {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+        .plan-summary-box .plan-price {
+            font-weight: 600;
+            color: var(--glacier-dark);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+        #purchaseModal .form-floating label { color: #6c757d; font-size: 0.9rem; }
+        #purchaseModal .form-floating .form-control {
+            border-radius: 12px;
+            border: 1.5px solid #dee2e6;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 0.95rem;
+            height: 52px;
+        }
+        #purchaseModal .form-floating .form-control:focus {
+            border-color: var(--glacier-cyan);
+            box-shadow: 0 0 0 3px rgba(0,180,216,0.12);
+        }
+        #purchaseModal .form-text {
+            font-size: 0.78rem;
+            color: #8e9aaa;
+            margin-top: 6px;
+            padding-left: 4px;
+        }
+        #modalError {
+            border-radius: 10px;
+            font-size: 0.85rem;
+            border: none;
+            background: #fff0f0;
+            color: #c0392b;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #modalError::before {
+            content: '\F33A';
+            font-family: "bootstrap-icons";
+            font-size: 1rem;
+        }
+        #purchaseModal .modal-footer {
+            border: none;
+            padding: 12px 28px 24px;
+            gap: 10px;
+        }
+        #purchaseModal .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #dee2e6;
+            color: #6c757d;
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        #purchaseModal .btn-secondary:hover { background: #f4f5f7; border-color: #c8cdd3; }
+        #confirmPurchaseBtn {
+            background: linear-gradient(135deg, var(--glacier-dark) 0%, var(--glacier-cyan) 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 10px 28px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+            flex: 1;
+        }
+        #confirmPurchaseBtn:hover {
+            opacity: 0.93;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0,119,182,0.35);
+        }
+        #confirmPurchaseBtn .btn-icon { margin-right: 8px; }
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+        .btn-spinner {
+            display: inline-block;
+            width: 14px; height: 14px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ════════════════════════════════════════
+           MODAL SUKSES
+        ════════════════════════════════════════ */
+        #successModal .modal-content {
+            border: none;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0,77,115,0.18);
+            text-align: center;
+        }
+        #successModal .modal-body { padding: 40px 32px 32px; }
+        .success-modal-header {
+            height: 6px;
+            background: linear-gradient(90deg, var(--glacier-dark), var(--glacier-cyan), var(--glacier-dark));
+            background-size: 200% 100%;
+            animation: shimmer 2s linear infinite;
+        }
+        @keyframes shimmer { to { background-position: -200% 0; } }
+        .success-icon-wrap {
+            width: 80px; height: 80px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+        .success-ring {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--glacier-dark), var(--glacier-cyan));
+            display: flex; align-items: center; justify-content: center;
+            animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.12); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .check-svg { width: 38px; height: 38px; }
+        .check-path {
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: drawCheck 0.5s 0.4s ease forwards;
+        }
+        @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+        .success-icon-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: rgba(0,180,216,0.15);
+            animation: pulseRing 2s 0.8s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .success-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .success-subtitle { font-size: 0.9rem; color: #6c757d; margin-bottom: 24px; }
+        .txn-card {
+            background: #f8fafc;
+            border: 1px solid #e3eaf2;
+            border-radius: 14px;
+            padding: 16px 20px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+        .txn-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px solid #eef1f5;
+            font-size: 0.875rem;
+        }
+        .txn-row:last-child { border-bottom: none; }
+        .txn-label { color: #8e9aaa; }
+        .txn-value { font-weight: 600; color: var(--text-dark); }
+        .txn-value.price { color: var(--glacier-dark); }
+        .txn-value.id { font-family: monospace; font-size: 0.8rem; letter-spacing: 0.5px; }
+        .status-badge {
+            background: #e8f8f0;
+            color: #1a8a4a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .success-cta-group { display: flex; gap: 10px; }
+        .btn-back, .btn-dashboard {
+            flex: 1;
+            padding: 11px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .btn-back {
+            background: transparent;
+            border: 1.5px solid #dee2e6;
+            color: #6c757d;
+        }
+        .btn-back:hover { background: #f4f5f7; color: var(--text-dark); }
+        .btn-dashboard {
+            background: linear-gradient(135deg, var(--glacier-dark), var(--glacier-cyan));
+            color: #fff;
+            border: none;
+        }
+        .btn-dashboard:hover { opacity: 0.9; transform: translateY(-1px); color: #fff; }
+
+        /* ════════════════════════════════════════
+           MODAL LOGIN REQUIRED
+        ════════════════════════════════════════ */
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Setelah Login -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow" id="mainNavbar">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center fw-bold">
+                <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="50" height="50">
+                <span class="text-white">QuicksCloud</span>
+            </a>
+
+            <!-- Mobile search -->
+            <div class="mobile-search d-lg-none me-2">
+                <form class="d-flex align-items-center" role="search">
+                    <input class="form-control form-control-sm mobile-search-input" type="search"
+                        placeholder="Cari file..." aria-label="Search">
+                    <button class="btn btn-light btn-sm mobile-search-btn" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation -->
+            <div class="collapse navbar-collapse" id="navCollapse">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link px-3" href="beranda.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="subscription.html">Subscription</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="produk.html">Product</a></li>
+
+                    <!-- Search -->
+                    <li class="nav-item ms-lg-2 d-none d-lg-flex">
+                        <form class="d-flex" role="search">
+                            <input class="form-control form-control-sm me-2 rounded-pill px-3" type="search"
+                                placeholder="Cari file..." aria-label="Search">
+                            <button
+                                class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 32px; height: 32px;" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                    </li>
+
+                    <!-- Logout -->
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-light btn-sm fw-semibold px-4 rounded-pill" href="login.html">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-semibold px-4 rounded-pill text-primary" href="daftar.html">
+                            <i class="bi bi-person-plus me-1"></i>Register
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="subscription" class="py-5">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-2">Pilih Paket <span class="text-primary">QuicksCloud</span></h2>
+                <p class="text-muted mb-4">Klik tab untuk melihat detail Premium atau Premium Plus. Pilih opsi harga di
+                    samping lalu tekan Purchase.</p>
+
+                <!-- Tabs -->
+                <div class="d-flex justify-content-center mb-4">
+                    <div class="tab-group">
+                        <button class="tab-btn active" id="premiumTab" type="button">Premium</button>
+                        <button class="tab-btn2" id="premiumPlusTab" type="button">Premium Plus</button>
+                    </div>
+                </div>
+
+                <!-- Wrapper -->
+                <div class="plan-wrapper reveal" style="transition-delay: 0.3s;">
+                    <div class="row g-4 align-items-start">
+
+                        <!-- Left: detail paket -->
+                        <div class="col-lg-8">
+
+                            <!-- PREMIUM SECTION -->
+                            <div id="premiumSection">
+
+                                <!-- [1] Premium — Monthly -->
+                                <div id="premiumMonthlyCard" class="plan-card p-4 mb-3">
+                                    <div class="text-start mb-3">
+                                        <span class="badge bg-primary mb-2">Premium</span>
+                                        <h3 class="fw-bold mb-1">Rp59.000
+                                            <small class="text-muted text-decoration-line-through">Rp107.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Renew otomatis Rp59.000/bulan, bisa dibatalkan kapan
+                                            saja.</p>
+                                        <div class="small text-muted">Harga terendah per bulan</div>
+                                        <div class="fw-semibold text-success">Rp59.000/bulan</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium"
+                                            data-price="59000" data-duration="monthly">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ Free trials of AI</li>
+                                        <li>✅ 2048 GB cloud storage</li>
+                                        <li>✅ Original-quality video playback</li>
+                                        <li>✅ Cloud decompression</li>
+                                    </ul>
+                                </div>
+
+                                <!-- [2] Premium — Yearly -->
+                                <div id="premiumYearlyCard" class="plan-card p-4 mb-3 d-none">
+                                    <div class="text-start mb-3">
+                                        <span class="badge bg-primary mb-2">Premium</span>
+                                        <h3 class="fw-bold mb-1">Rp599.000
+                                            <small class="text-muted text-decoration-line-through">Rp899.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Renew otomatis Rp599.000/tahun, bisa dibatalkan kapan
+                                            saja.</p>
+                                        <div class="small text-muted">Hemat lebih banyak dengan berlangganan tahunan
+                                        </div>
+                                        <div class="fw-semibold text-success">≈ Rp49.916/bulan</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium"
+                                            data-price="599000" data-duration="yearly">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ Free trials of AI</li>
+                                        <li>✅ 4096 GB cloud storage</li>
+                                        <li>✅ Original-quality video playback</li>
+                                        <li>✅ Cloud decompression</li>
+                                    </ul>
+                                </div>
+
+                                <!-- [3] Premium — 1 Month (one-off) -->
+                                <div id="premium1MonthCard" class="plan-card p-4 mb-3 d-none">
+                                    <div class="text-start mb-3">
+                                        <span class="badge bg-primary mb-2">Premium</span>
+                                        <h3 class="fw-bold mb-1">Rp79.000
+                                            <small class="text-muted text-decoration-line-through">Rp99.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Pembayaran satu kali untuk 1 bulan akses penuh, tanpa
+                                            langganan otomatis.</p>
+                                        <div class="small text-muted">Tidak ada perpanjangan otomatis</div>
+                                        <div class="fw-semibold text-success">Rp79.000 (one-off)</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium"
+                                            data-price="79000" data-duration="1month">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ Free trials of AI</li>
+                                        <li>✅ 2048 GB cloud storage</li>
+                                        <li>✅ Original-quality video playback</li>
+                                        <li>✅ Cloud decompression</li>
+                                    </ul>
+                                </div>
+
+                                <!-- [4] Premium — 1 Year (one-off) -->
+                                <div id="premium1YearCard" class="plan-card p-4 mb-3 d-none">
+                                    <div class="text-start mb-3">
+                                        <span class="badge bg-primary mb-2">Premium</span>
+                                        <h3 class="fw-bold mb-1">Rp769.000
+                                            <small class="text-muted text-decoration-line-through">Rp1.099.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Pembayaran satu kali untuk 1 tahun akses penuh, tanpa
+                                            langganan otomatis.</p>
+                                        <div class="small text-muted">Tidak ada perpanjangan otomatis</div>
+                                        <div class="fw-semibold text-success">≈ Rp64.083/bulan (one-off)</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium"
+                                            data-price="769000" data-duration="1year">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ Free trials of AI</li>
+                                        <li>✅ 4096 GB cloud storage</li>
+                                        <li>✅ Original-quality video playback</li>
+                                        <li>✅ Cloud decompression</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <!-- PREMIUM PLUS SECTION -->
+                            <div id="premiumPlusSection" class="plus-section d-none">
+
+                                <!-- [1] Premium Plus — Monthly -->
+                                <div id="premiumPlusMonthlyCard" class="plan-card plus p-4 mb-3">
+                                    <div class="text-start mb-3">
+                                        <span class="badge mb-2" style="background:linear-gradient(135deg,var(--glacier-dark),var(--glacier-cyan))">Premium +</span>
+                                        <h3 class="fw-bold mb-1">Rp89.000
+                                            <small class="text-muted text-decoration-line-through">Rp137.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Renew otomatis Rp89.000/bulan, bisa dibatalkan kapan
+                                            saja.</p>
+                                        <div class="small text-muted">Harga terendah per bulan</div>
+                                        <div class="fw-semibold text-success">Rp89.000/bulan</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium Plus"
+                                            data-price="89000" data-duration="monthly">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ AI Beautification</li>
+                                        <li>✅ AI Essay Writer</li>
+                                        <li>✅ 2048 GB cloud storage</li>
+                                        <li>✅ AI Presentation Maker</li>
+                                        <li>✅ AI Transcribe</li>
+                                    </ul>
+                                </div>
+
+                                <!-- [2] Premium Plus — Yearly -->
+                                <div id="premiumPlusYearlyCard" class="plan-card plus p-4 mb-3 d-none">
+                                    <div class="text-start mb-3">
+                                        <span class="badge mb-2" style="background:linear-gradient(135deg,var(--glacier-dark),var(--glacier-cyan))">Premium +</span>
+                                        <h3 class="fw-bold mb-1">Rp629.000
+                                            <small class="text-muted text-decoration-line-through">Rp929.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Renew otomatis Rp629.000/tahun, bisa dibatalkan kapan
+                                            saja.</p>
+                                        <div class="small text-muted">Hemat lebih banyak dengan berlangganan tahunan
+                                        </div>
+                                        <div class="fw-semibold text-success"> Rp629.000/bulan</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium Plus"
+                                            data-price="629000" data-duration="yearly">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ AI Beautification</li>
+                                        <li>✅ AI Essay Writer</li>
+                                        <li>✅ AI Presentation Maker</li>
+                                        <li>✅ AI Transcribe</li>
+                                        <li>✅ 4096 GB cloud storage</li>
+                                        <li>✅ Auto cloud backup harian</li>
+                                        <li>✅ Priority cloud sync</li>
+                                        <li>✅ Shared cloud folder (maks. 5 anggota)</li>
+                                    </ul>
+                                </div>
+
+                                <!-- [3] Premium Plus — 1 Month (one-off) -->
+                                <div id="premiumPlus1MonthCard" class="plan-card plus p-4 mb-3 d-none">
+                                    <div class="text-start mb-3">
+                                        <span class="badge mb-2" style="background:linear-gradient(135deg,var(--glacier-dark),var(--glacier-cyan))">Premium +</span>
+                                        <h3 class="fw-bold mb-1">Rp109.000
+                                            <small class="text-muted text-decoration-line-through">Rp129.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Pembayaran satu kali untuk 1 bulan akses Premium Plus
+                                            penuh.</p>
+                                        <div class="small text-muted">Tidak ada perpanjangan otomatis</div>
+                                        <div class="fw-semibold text-success">Rp109.000 (one-off)</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium Plus"
+                                            data-price="109000" data-duration="1month">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ AI Beautification</li>
+                                        <li>✅ AI Essay Writer</li>
+                                        <li>✅ 2048 GB cloud storage</li>
+                                        <li>✅ AI Presentation Maker</li>
+                                        <li>✅ AI Transcribe</li>
+                                    </ul>
+                                </div>
+
+                                <!-- [4] Premium Plus — 1 Year (one-off) -->
+                                <div id="premiumPlus1YearCard" class="plan-card plus p-4 mb-3 d-none">
+                                    <div class="text-start mb-3">
+                                        <span class="badge mb-2" style="background:linear-gradient(135deg,var(--glacier-dark),var(--glacier-cyan))">Premium +</span>
+                                        <h3 class="fw-bold mb-1">Rp799.000
+                                            <small class="text-muted text-decoration-line-through">Rp1.299.000</small>
+                                        </h3>
+                                        <p class="text-muted mb-2">Pembayaran satu kali untuk 1 tahun akses Premium Plus
+                                            penuh.</p>
+                                        <div class="small text-muted">Tidak ada perpanjangan otomatis</div>
+                                        <div class="fw-semibold text-success"> Rp799.000/bulan (one-off)</div>
+                                    </div>
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-primary btn-purchase" data-plan="Premium Plus"
+                                            data-price="799000" data-duration="1year">Purchase</button>
+                                        <button class="btn btn-light btn-outline-secondary btn-continue-free">Continue
+                                            free</button>
+                                    </div>
+                                    <ul class="list-unstyled text-start mb-0">
+                                        <li>✅ AI Beautification</li>
+                                        <li>✅ AI Essay Writer</li>
+                                        <li>✅ AI Presentation Maker</li>
+                                        <li>✅ AI Transcribe</li>
+                                        <li>✅ 4096 GB cloud storage</li>
+                                        <li>✅ Auto cloud backup harian</li>
+                                        <li>✅ Priority cloud sync</li>
+                                        <li>✅ Shared cloud folder (maks. 5 anggota)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: opsi harga (bersama untuk kedua tab) -->
+                        <div class="col-lg-4">
+                            <div class="price-item active" data-key="monthly" data-price="59000" role="button"
+                                tabindex="0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Monthly</strong>
+                                        <small class="d-block text-muted">Rp59.000 / bulan</small>
+                                    </div>
+                                    <div class="price-label">Hemat</div>
+                                </div>
+                            </div>
+
+                            <div class="price-item" data-key="yearly" data-price="599000" role="button" tabindex="0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Yearly</strong>
+                                        <small class="d-block text-muted">Rp599.000 / tahun</small>
+                                    </div>
+                                    <div class="price-label">Hemat</div>
+                                </div>
+                            </div>
+
+                            <div class="price-item" data-key="1month" data-price="79000" role="button" tabindex="0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>1 Month</strong>
+                                        <small class="d-block text-muted">Rp79.000 (one-off)</small>
+                                    </div>
+                                    <div class="price-label">Satu kali</div>
+                                </div>
+                            </div>
+
+                            <div class="price-item" data-key="1year" data-price="769000" role="button" tabindex="0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>1 Year</strong>
+                                        <small class="d-block text-muted">Rp769.000 (one-off)</small>
+                                    </div>
+                                    <div class="price-label">Satu kali</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 small text-muted">Harga final dikonfirmasi setelah login.</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL KONFIRMASI -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width:440px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-cart3"></i> Konfirmasi Pembelian
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Nama paket + harga -->
+                    <div class="plan-summary-box mb-3">
+                        <div class="plan-icon"><i class="bi bi-box"></i></div>
+                        <div>
+                            <div class="plan-name" id="modalPlanName">—</div>
+                            <div class="plan-price" id="modalPlanPrice">—</div>
+                            <div id="modalDuration" style="font-size:0.78rem;color:#6c757d;margin-top:2px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Fitur yang didapat -->
+                    <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:14px 16px;margin-bottom:16px;">
+                        <div style="font-size:0.75rem;font-weight:700;color:#166534;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">
+                            <i class="bi bi-gift-fill me-1"></i> Yang Anda Dapatkan
+                        </div>
+                        <ul id="modalFeatureList" class="list-unstyled mb-0" style="display:grid;gap:7px;font-size:0.85rem;color:#2B2D42;"></ul>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-floating mb-2">
+                        <input id="modalEmail" type="email" class="form-control" placeholder="you@example.com" autocomplete="email">
+                        <label for="modalEmail"><i class="bi bi-envelope me-1 opacity-50"></i>Email konfirmasi</label>
+                    </div>
+                    <div class="form-text mb-2">
+                        <i class="bi bi-shield-check me-1" style="color:var(--glacier-cyan)"></i>
+                        Invoice akan dikirim ke email ini setelah pembayaran berhasil.
+                    </div>
+                    <div id="modalError" class="alert d-none" role="alert"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button id="confirmPurchaseBtn" type="button" class="btn btn-primary">
+                        <i class="bi bi-lock-fill btn-icon"></i>Bayar Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SUKSES -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered" style="max-width:420px;">
+            <div class="modal-content">
+                <div class="success-modal-header"></div>
+                <div class="modal-body">
+                    <div class="success-icon-wrap">
+                        <div class="success-ring">
+                            <svg class="check-svg" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path class="check-path" d="M9 19L16 26L29 13" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="success-title">Pembayaran Berhasil!</div>
+                    <p class="success-subtitle">Paket Anda sudah aktif dan siap digunakan.</p>
+                    <div class="txn-card">
+                        <div class="txn-row">
+                            <span class="txn-label">Paket</span>
+                            <span class="txn-value" id="successPlanName">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">Durasi</span>
+                            <span class="txn-value" id="successDuration">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">Total dibayar</span>
+                            <span class="txn-value price" id="successPrice">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">Email</span>
+                            <span class="txn-value" id="successEmail" style="font-size:0.82rem">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">ID Transaksi</span>
+                            <span class="txn-value id" id="successTxnId">—</span>
+                        </div>
+                        <div class="txn-row">
+                            <span class="txn-label">Status</span>
+                            <span class="status-badge">Berhasil</span>
+                        </div>
+                    </div>
+
+                    <!-- Fitur yang didapat -->
+                    <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:14px;padding:16px 18px;margin-bottom:20px;text-align:left;">
+                        <div style="font-size:0.82rem;font-weight:700;color:#166534;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">
+                            <i class="bi bi-gift-fill me-1"></i> Yang Anda Dapatkan
+                        </div>
+                        <ul id="successFeatureList" class="list-unstyled mb-0" style="font-size:0.875rem;color:#2B2D42;display:grid;gap:6px;"></ul>
+                    </div>
+
+                    <div class="success-cta-group">
+                        <a href="subscriptionlog.html" class="btn-back"><i class="bi bi-arrow-left"></i> Kembali</a>
+                        <a href="berandalog.html" class="btn-dashboard"><i class="bi bi-grid-1x2-fill"></i> Ke Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-primary text-white py-5 mt-auto">
+        <div class="container">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0 text-center text-md-start">
+                    <a
+                        class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start fw-bold mb-3">
+                        <img src="logo.png" alt="Logo" class="rounded-circle me-2 bg-white p-1" width="60" height="60">
+                        <span class="text-white fs-3">QuicksCloud</span>
+                    </a>
+                    <p class="opacity-75">Membekukan memori agar abadi dan aman.</p>
+                </div>
+
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h3>Artikel Terkait Cloud</h3>
+                        <div class="post">
+                            <a
+                                href="https://dte.telkomuniversity.ac.id/enkripsi-di-cloud-kenapa-ini-penting-dan-bagaimana-cara-kerjanya/">
+                                Mengapa Enkripsi End-to-End Penting untuk Cloud Storage
+                            </a>
+                            <span>Juni 10, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://csirt.baznas.go.id/artikel/panduan-backup-data-efektif-aman.html">
+                                Panduan Backup Otomatis: Menjaga Data Tetap Aman
+                            </a>
+                            <span>Mei 05, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://www.linknet.id/article/cloud-storage">Cara Kerja Cloud Storage</a>
+                            <span>April 12, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Panduan & Tips</h3>
+                        <div class="post">
+                            <a href="https://www.ibm.com/id-id/think/topics/data-synchronization">Sinkronisasi Data</a>
+                            <span>Mei 28, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="https://support.google.com/drive/answer/2375012?hl=id&co=GENIE.Platform%3DDesktop">
+                                Mengakses File Offline di QuicksCloud</a>
+                            <span>Mei 18, 2026</span>
+                        </div>
+                        <div class="post">
+                            <a href="subscriptionlog.html">Memilih Paket Berlangganan yang Tepat untuk Kebutuhan Anda</a>
+                            <span>April 02, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Support</h3>
+                        <ul class="support">
+                            <li><a href="berandalog.html">Home</a></li>
+                            <li><a href="subscriptionlog.html">Subscriptions</a></li>
+                            <li><a href="produklog.html">Product</a></li>
+                        </ul>
+
+                        <h3 class="social-title">Ikuti Kami</h3>
+                        <div class="social">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                            <a href="#"><i class="bi bi-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="newsletter">
+                    <h3>Berlangganan Newsletter</h3>
+                    <p>Dapatkan informasi promosi terbaru dan berbagai acara menarik kami.</p>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright text-center">
+                    <p class="mb-0">Hak Cipta © 2026 PT. QuicksCloud Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: Login Required -->
+    <div class="modal fade" id="loginRequiredModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
+            <div class="modal-content border-0 shadow-lg rounded-4 text-center p-4">
+                <div class="modal-body p-0">
+                    <div class="mb-3 d-flex justify-content-center">
+                        <i class="bi bi-shield-lock-fill text-danger" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <h5 class="modal-title">Mohon Login Terlebih Dahulu!</h5>
+                    <p class="text-muted small mb-4">
+                        Anda harus login terlebih dahulu untuk melanjutkan pembelian paket penyimpanan!
+                    </p>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <a href="login.html" class="btn btn-primary rounded-pill fw-bold py-2 shadow-sm">
+                        Login Sekarang!
+                    </a>
+                    <button type="button" class="btn btn-light fw-semibold py-2 text-muted" data-bs-dismiss="modal">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        /* ── Scroll Reveal ── */
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('active');
+                else e.target.classList.remove('active');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        reveals.forEach(el => observer.observe(el));
+
+        /* ── Tab & card elements ── */
+        const premiumTab        = document.getElementById('premiumTab');
+        const premiumPlusTab    = document.getElementById('premiumPlusTab');
+        const premiumSection    = document.getElementById('premiumSection');
+        const premiumPlusSection= document.getElementById('premiumPlusSection');
+
+        const premiumCards = {
+            monthly:  document.getElementById('premiumMonthlyCard'),
+            yearly:   document.getElementById('premiumYearlyCard'),
+            '1month': document.getElementById('premium1MonthCard'),
+            '1year':  document.getElementById('premium1YearCard'),
+        };
+        const premiumPlusCards = {
+            monthly:  document.getElementById('premiumPlusMonthlyCard'),
+            yearly:   document.getElementById('premiumPlusYearlyCard'),
+            '1month': document.getElementById('premiumPlus1MonthCard'),
+            '1year':  document.getElementById('premiumPlus1YearCard'),
+        };
+
+        const priceItems = Array.from(document.querySelectorAll('.price-item'));
+
+        /* ── Modal instances ── */
+        const purchaseModalEl = document.getElementById('purchaseModal');
+        const successModalEl  = document.getElementById('successModal');
+        const purchaseModal   = new bootstrap.Modal(purchaseModalEl);
+        const successModal    = new bootstrap.Modal(successModalEl);
+
+        const modalPlanName  = document.getElementById('modalPlanName');
+        const modalPlanPrice = document.getElementById('modalPlanPrice');
+        const modalEmail     = document.getElementById('modalEmail');
+        const modalError     = document.getElementById('modalError');
+        const confirmBtn     = document.getElementById('confirmPurchaseBtn');
+        const loginRequiredModal = new bootstrap.Modal(document.getElementById('loginRequiredModal'));
+
+        /* ── State ── */
+        let activeTab   = 'premium';
+        let selectedKey = 'monthly';
+        let selectedPrice = '59000';
+
+        /* ── Harga sidebar untuk masing-masing tab ── */
+        const sidebarPrices = {
+            premium: {
+                monthly: { price: 59000,  label: 'Rp59.000 / bulan' },
+                yearly:  { price: 599000, label: 'Rp599.000 / tahun' },
+                '1month':{ price: 79000,  label: 'Rp79.000 (one-off)' },
+                '1year': { price: 769000, label: 'Rp769.000 (one-off)' },
+            },
+            premiumPlus: {
+                monthly: { price: 89000,  label: 'Rp89.000 / bulan' },
+                yearly:  { price: 629000, label: 'Rp629.000 / tahun' },
+                '1month':{ price: 109000, label: 'Rp109.000 (one-off)' },
+                '1year': { price: 799000, label: 'Rp799.000 (one-off)' },
+            }
+        };
+
+        function updateSidebarPrices(tab) {
+            const data = sidebarPrices[tab];
+            priceItems.forEach(item => {
+                const info = data[item.dataset.key];
+                if (!info) return;
+                item.dataset.price = info.price;
+                const small = item.querySelector('small');
+                if (small) small.textContent = info.label;
+            });
+        }
+
+        function showCard(map, key) {
+            Object.entries(map).forEach(([k, el]) => el.classList.toggle('d-none', k !== key));
+        }
+
+        /* ── Tab switching ── */
+        premiumTab.addEventListener('click', () => {
+            activeTab = 'premium';
+            premiumTab.classList.add('active');
+            premiumPlusTab.classList.remove('active');
+            premiumSection.classList.remove('d-none');
+            premiumPlusSection.classList.add('d-none');
+            updateSidebarPrices('premium');
+            selectedPrice = sidebarPrices.premium[selectedKey].price;
+            showCard(premiumCards, selectedKey);
+        });
+        premiumPlusTab.addEventListener('click', () => {
+            activeTab = 'premiumPlus';
+            premiumPlusTab.classList.add('active');
+            premiumTab.classList.remove('active');
+            premiumPlusSection.classList.remove('d-none');
+            premiumSection.classList.add('d-none');
+            updateSidebarPrices('premiumPlus');
+            selectedPrice = sidebarPrices.premiumPlus[selectedKey].price;
+            showCard(premiumPlusCards, selectedKey);
+        });
+
+        /* ── Price item selection ── */
+        priceItems.forEach(item => {
+            item.addEventListener('click', () => {
+                priceItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                selectedKey   = item.dataset.key;
+                selectedPrice = item.dataset.price;
+                if (activeTab === 'premium') showCard(premiumCards, selectedKey);
+                else showCard(premiumPlusCards, selectedKey);
+            });
+            item.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+            });
+        });
+
+        /* ── Buka modal saat Purchase diklik ── */
+        document.addEventListener('click', e => {
+            const btn = e.target.closest('.btn-purchase');
+            if (!btn) return;
+
+            /* ── CEK STATUS LOGIN ── */
+            // Ganti kondisi ini dengan pengecekan session/auth yang sesuai
+            const isLoggedIn = false; // ubah ke: localStorage.getItem('isLoggedIn') === 'true' atau cek session
+
+            if (!isLoggedIn) {
+                loginRequiredModal.show();
+                return;
+            }
+
+            const plan     = btn.dataset.plan     || 'Plan';
+            const price    = btn.dataset.price    || selectedPrice;
+            const duration = btn.dataset.duration || selectedKey;
+
+            modalPlanName.textContent  = plan;
+            modalPlanPrice.textContent = formatCurrency(price) + ' / ' + duration;
+            document.getElementById('modalDuration').textContent = durationLabel[duration] || duration;
+            modalEmail.value = '';
+            hideError();
+
+            confirmBtn.dataset.plan     = plan;
+            confirmBtn.dataset.price    = price;
+            confirmBtn.dataset.duration = duration;
+
+            /* Isi fitur di modal konfirmasi */
+            const featureList = document.getElementById('modalFeatureList');
+            const features = (planFeatures[plan] && planFeatures[plan][duration]) || [];
+            featureList.innerHTML = features.map(f =>
+                `<li style="display:flex;align-items:center;gap:8px;">
+                    <span style="width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    ${f}
+                </li>`
+            ).join('');
+
+            purchaseModal.show();
+        });
+
+        /* ── Continue free ── */
+        document.addEventListener('click', e => {
+            if (e.target.closest('.btn-continue-free')) window.location.href = 'berandalog.html';
+        });
+
+        /* ── Data fitur per paket & durasi ── */
+        const planFeatures = {
+            'Premium': {
+                'monthly': ['Free trials of AI', '2048 GB cloud storage', 'Original-quality video playback', 'Cloud decompression'],
+                'yearly':  ['Free trials of AI', '4096 GB cloud storage', 'Original-quality video playback', 'Cloud decompression'],
+                '1month':  ['Free trials of AI', '2048 GB cloud storage', 'Original-quality video playback', 'Cloud decompression'],
+                '1year':   ['Free trials of AI', '4096 GB cloud storage', 'Original-quality video playback', 'Cloud decompression'],
+            },
+            'Premium Plus': {
+                'monthly': ['AI Beautification', 'AI Essay Writer', '2048 GB cloud storage', 'AI Presentation Maker', 'AI Transcribe'],
+                'yearly':  ['AI Beautification', 'AI Essay Writer', 'AI Presentation Maker', 'AI Transcribe', '4096 GB cloud storage', 'Auto cloud backup harian', 'Priority cloud sync', 'Shared cloud folder (maks. 5 anggota)'],
+                '1month':  ['AI Beautification', 'AI Essay Writer', '2048 GB cloud storage', 'AI Presentation Maker', 'AI Transcribe'],
+                '1year':   ['AI Beautification', 'AI Essay Writer', 'AI Presentation Maker', 'AI Transcribe', '4096 GB cloud storage', 'Auto cloud backup harian', 'Priority cloud sync', 'Shared cloud folder (maks. 5 anggota)'],
+            }
+        };
+        const durationLabel = {
+            'monthly': 'Bulanan (auto-renew)',
+            'yearly':  'Tahunan (auto-renew)',
+            '1month':  '1 Bulan (sekali bayar)',
+            '1year':   '1 Tahun (sekali bayar)',
+        };
+
+        /* ── Konfirmasi dengan ripple & loading ── */
+        confirmBtn.addEventListener('click', function(e) {
+            const rect   = this.getBoundingClientRect();
+            const circle = document.createElement('span');
+            const size   = Math.max(rect.width, rect.height);
+            circle.classList.add('ripple-circle');
+            circle.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+            this.appendChild(circle);
+            setTimeout(() => circle.remove(), 700);
+
+            const email = modalEmail.value.trim();
+            if (!validateEmail(email)) { showError('Masukkan alamat email yang valid.'); return; }
+
+            setConfirmLoading(true);
+            setTimeout(() => {
+                setConfirmLoading(false);
+                purchaseModal.hide();
+
+                const plan     = confirmBtn.dataset.plan;
+                const price    = confirmBtn.dataset.price;
+                const duration = confirmBtn.dataset.duration;
+
+                document.getElementById('successPlanName').textContent = plan;
+                document.getElementById('successDuration').textContent = durationLabel[duration] || duration;
+                document.getElementById('successPrice').textContent    = formatCurrency(price);
+                document.getElementById('successEmail').textContent    = email;
+                document.getElementById('successTxnId').textContent    = generateTxnId();
+
+                /* Isi fitur */
+                const featureList = document.getElementById('successFeatureList');
+                const features = (planFeatures[plan] && planFeatures[plan][duration]) || [];
+                featureList.innerHTML = features.map(f =>
+                    `<li style="display:flex;align-items:center;gap:8px;">
+                        <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        ${f}
+                    </li>`
+                ).join('');
+
+                setTimeout(() => successModal.show(), 250);
+            }, 1200);
+        });
+
+        /* ── Helpers ── */
+        function setConfirmLoading(on) {
+            confirmBtn.disabled = on;
+            confirmBtn.innerHTML = on
+                ? '<span class="btn-spinner"></span>Memproses...'
+                : '<i class="bi bi-lock-fill btn-icon"></i>Bayar Sekarang';
+        }
+        function showError(msg) { modalError.textContent = msg; modalError.classList.remove('d-none'); }
+        function hideError()    { modalError.classList.add('d-none'); }
+        function formatCurrency(value) {
+            const n = Number(value);
+            if (isNaN(n) || n === 0) return 'Rp0';
+            return 'Rp' + n.toLocaleString('id-ID');
+        }
+        function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+        function generateTxnId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let id = 'QC-';
+            for (let i = 0; i < 12; i++) {
+                if (i === 4 || i === 8) id += '-';
+                id += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return id;
+        }
+
+        /* ── Re-trigger animasi modal sukses ── */
+        successModalEl.addEventListener('show.bs.modal', () => {
+            const path = successModalEl.querySelector('.check-path');
+            const ring = successModalEl.querySelector('.success-ring');
+            if (path) { path.style.animation = 'none'; void path.offsetWidth; path.style.animation = ''; }
+            if (ring) { ring.style.animation = 'none'; void ring.offsetWidth; ring.style.animation = ''; }
+        });
+
+        /* ── Smooth scroll ── */
+        document.querySelectorAll('a.nav-link[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (!target) return;
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 72, behavior: 'smooth' });
+            });
+        });
+
+        /* ── Init ── */
+        showCard(premiumCards, 'monthly');
+        showCard(premiumPlusCards, 'monthly');
+    });
+    </script>
+</body>
+</html>
